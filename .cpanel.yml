@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - /bin/cp -R /home/aktivbal/ab-hero-section/includes /home/aktivbal/public_html/wp-content/plugins/ab-hero-section/
+    - /bin/cp -R /home/aktivbal/ab-hero-section/assets /home/aktivbal/public_html/wp-content/plugins/ab-hero-section/
+    - /bin/cp /home/aktivbal/ab-hero-section/ab-hero-section.php /home/aktivbal/public_html/wp-content/plugins/ab-hero-section/
+    - find /home/aktivbal/public_html/wp-content/plugins/ab-hero-section -type d -exec chmod 755 {} \;
+    - find /home/aktivbal/public_html/wp-content/plugins/ab-hero-section -type f -exec chmod 644 {} \;
