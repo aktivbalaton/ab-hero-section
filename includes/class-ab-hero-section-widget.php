@@ -131,14 +131,6 @@ class Hero_Section_Widget extends Widget_Base {
             'default' => '+', 'condition' => ['stats_show' => 'yes'],
         ]);
 
-        $this->add_control('stats_location_key', [
-            'label'       => 'Helyszín meta kulcs',
-            'type'        => Controls_Manager::TEXT,
-            'default'     => '_evcal_evdata_location',
-            'placeholder' => '_evcal_evdata_location',
-            'condition'   => ['stats_show' => 'yes'],
-        ]);
-
         $this->add_control('stats_cache_hours', [
             'label' => 'Cache (óra)', 'type' => Controls_Manager::NUMBER,
             'default' => 1, 'min' => 0, 'max' => 24,
@@ -490,7 +482,7 @@ class Hero_Section_Widget extends Widget_Base {
         return $count;
     }
 
-    private function count_locations(string $range, int $cache_h, string $loc_key): int {
+    private function count_locations(string $range, int $cache_h): int {
         $cache_id = 'ab2_hero_locs_' . $range . '_' . date('Ymd');
         if ($cache_h > 0 && ($c = get_transient($cache_id)) !== false) return (int)$c;
 
@@ -567,7 +559,6 @@ class Hero_Section_Widget extends Widget_Base {
         $stats_show  = ($s['stats_show'] ?? 'yes') === 'yes';
         $stats_range = $s['stats_time_range'] ?? 'year';
         $cache_h     = (int)($s['stats_cache_hours'] ?? 1);
-        $loc_key     = trim($s['stats_location_key'] ?? '_evcal_evdata_location');
         $suffix      = esc_html($s['stats_suffix'] ?? '+');
         $l1          = esc_html($s['stat1_label'] ?? 'Esemény idén');
         $l2          = esc_html($s['stat2_label'] ?? 'Kategória');
@@ -595,7 +586,7 @@ class Hero_Section_Widget extends Widget_Base {
         if ($stats_show) {
             $n1 = $this->count_events($stats_range, $cache_h);
             $n2 = $this->count_categories($cache_h);
-            $n3 = $this->count_locations($stats_range, $cache_h, $loc_key);
+            $n3 = $this->count_locations($stats_range, $cache_h);
         }
         ?>
 

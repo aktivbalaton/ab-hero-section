@@ -5,7 +5,7 @@
  * Description:  Teljes értékű Hero szekció Elementor widget: háttérkép/szín/videó,
  *               főcím, alcím, CTA gombok, overlay, magasság, igazítás – minden egy widgetben.
  *               Önálló plugin – nem függ sablontól, child theme nem szükséges.
- * Version:      2.1.0
+ * Version:      2.1.1
  * Author:       AktívBalaton
  * Author URI:   https://aktivbalaton.hu
  * Text Domain:  ab-hero
